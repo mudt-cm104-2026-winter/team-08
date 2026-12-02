@@ -59,9 +59,9 @@ def show_page(request: Request):
 
 
 @app.post("/add")
-def add(title: str = Form(...), author: str = Form(...)):
+def add(title: str = Form(...), author: str = Form(...), note: str = Form("")):
     """The form on the start page sends its fields here."""
-    storage.add_book(title.strip(), author.strip())
+    storage.add_book(title.strip(), author.strip(), note.strip())
     # Back to the start page. 303 tells the browser: load it with GET.
     return RedirectResponse("/", status_code=303)
 

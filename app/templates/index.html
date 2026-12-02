@@ -23,6 +23,7 @@
       <form class="add" action="/add" method="post">
         <label>Title <input name="title" required maxlength="120" autocomplete="off"></label>
         <label>Author <input name="author" required maxlength="120" autocomplete="off"></label>
+                <label>Note <input name="note" maxlength="120" autocomplete="off"></label>
         <button type="submit">Add book</button>
       </form>
 
@@ -31,6 +32,7 @@
         <li class="card">
           <h3>{{ book.title }}</h3>
           <p>{{ book.author }}</p>
+                    {% if book.note %}<p class="note">{{ book.note }}</p>{% endif %}
           <div class="actions">
             <form action="/move/{{ book.id }}" method="post">
               <input type="hidden" name="status" value="reading">
@@ -56,6 +58,7 @@
         <li class="card">
           <h3>{{ book.title }}</h3>
           <p>{{ book.author }}</p>
+                    {% if book.note %}<p class="note">{{ book.note }}</p>{% endif %}
           <div class="actions">
             <form action="/move/{{ book.id }}" method="post">
               <input type="hidden" name="status" value="finished">

@@ -18,10 +18,16 @@ def books_with_status(status):
     return sorted(found, key=lambda book: book["title"].lower())
 
 
-def add_book(title, author):
-    """Store a new book. It starts in the "want to read" column."""
+def add_book(title, author, note):
+
     global _next_id
-    book = {"id": _next_id, "title": title, "author": author, "status": "want"}
+    book = {
+        "id": _next_id,
+        "title": title,
+        "author": author,
+        "note": note,
+        "status": "want",
+    }
     _books.append(book)
     _next_id += 1
 
