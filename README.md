@@ -47,7 +47,7 @@ No real names: this repository is public. -->
 
 ## Use of AI
 
-- 2026-11-11: Claude, checked our repo against the checklist.
-- 2026-11-12: Claude, step-by-step help renaming the app fields for PR #21 (#11).
-- 2026-11-13: Claude, help with checking by reviewing the diffs and testing the page
+- 2026-11-11, 64gwkfc9v9-ai: Claude, checked our repo against the checklist; checked by going through every item ourselves on github.com.
+- 2026-11-12, amikristulii: Claude, step-by-step help renaming the app fields for PR #21 (#11); checked by running the app, adding a book and reading the diff before merging.
+- 2026-11-13, amikristulii, DeryaG08: Claude, help with PRs #22 and #24; checked by reviewing the diffs and testing the page.
 
