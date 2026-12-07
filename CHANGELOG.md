@@ -8,6 +8,7 @@ Example:
 
 ## Unreleased
 
+- Container: a Dockerfile for the app (#40)
 - App: books can have an optional note (#2)
 - Style: added the bookshop and desk pictures (#31)
 - Style: bookshop, desk and bookshelf (#31)
