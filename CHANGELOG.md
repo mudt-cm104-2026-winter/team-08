@@ -8,6 +8,7 @@ Example:
 
 ## Unreleased
 
+- Container: a .dockerignore so Git, the venv and secrets stay out of the image (#41)
 - App: books can have an optional note (#2)
 - Style: added the bookshop and desk pictures (#31)
 - Style: bookshop, desk and bookshelf (#31)
