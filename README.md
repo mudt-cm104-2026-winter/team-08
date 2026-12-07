@@ -7,6 +7,14 @@ It is for students who want to keep track of their reading.
 
 ## How to run it
 
+### With Docker
+
+    docker run -d --name things -p 8080:8000 olt11/team-08:v1
+
+Then open http://localhost:8080. Or build it yourself: `docker build -t things:dev .`
+
+### Without Docker
+
 You need Python 3.10 or newer.
 
 ```bash
