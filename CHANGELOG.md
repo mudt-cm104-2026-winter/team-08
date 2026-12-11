@@ -8,6 +8,7 @@ Example:
 
 ## Unreleased
 
+- Database: books are kept in Postgres and survive docker compose down and up (#48)
 - Docs: container.md and the Docker way in How to run it (#42)
 - CHANGELOG: removed leftover conflict markers (#45)
 - Container: a .dockerignore so Git, the venv and secrets stay out of the image (#41)

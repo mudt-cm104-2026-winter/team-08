@@ -1,47 +1,108 @@
-"""Where the books are kept.
+"""Where the entries are kept: in a Postgres database.
 
-A Python list in memory. Simple, and it forgets everything when the app
-restarts. That is fine for this stage.
+This file replaces app/storage.py of stage 1. The functions have the same
+names as in the in-memory version, so main.py hardly changes:
 
-Every book is a dictionary with an id, a title, an author and a status.
-The status says in which column the book is:
-"want" (want to read), "reading" (currently reading) or "finished".
+    all_entries()                  all entries, oldest first
+    add_entry(**fields)            store a new entry, return it with its id
+    get_entry(entry_id)            one entry, or None
+    update_entry(entry_id, **fields)
+                                   change some fields, return the entry, or None
+    delete_entry(entry_id)         remove it, return True if it was there
+    ping()                         raise an error if the database does not answer
+
+Each entry is stored as one JSON document (column "data"). Your entries can
+have any fields: add a field to your form, and it is stored too, without
+changing the table. Call the functions with keyword arguments, as the
+template does: add_entry(thing="Salad", person="Alex").
+
+Where the database is, and how to log in, comes from outside, in the
+environment variable DATABASE_URL, for example
+    postgresql://<user>:<password>@<host>:5432/<database>
+
+Needs one line in requirements.txt:
+    psycopg[binary]==3.3.9
 """
 
-_books = []
-_next_id = 1
+import os
+
+import psycopg
+from psycopg.types.json import Jsonb
+
+TABLE = """
+CREATE TABLE IF NOT EXISTS entries (
+    id   SERIAL PRIMARY KEY,
+    data JSONB NOT NULL
+)
+"""
 
 
-def books_with_status(status):
-    """All books of one column, sorted A-Z by title."""
-    found = [book for book in _books if book["status"] == status]
-    return sorted(found, key=lambda book: book["title"].lower())
+def _connect():
+    """Open a connection. Read DATABASE_URL only now, so a missing value
+    shows up as a clear error at the first database call."""
+    conn = psycopg.connect(
+        os.environ["DATABASE_URL"], connect_timeout=3, autocommit=True
+    )
+    # Cheap, and it keeps the app working when it gets a fresh, empty database.
+    conn.execute(TABLE)
+    return conn
 
 
-def add_book(title, author, note):
-
-    global _next_id
-    book = {
-        "id": _next_id,
-        "title": title,
-        "author": author,
-        "note": note,
-        "status": "want",
-    }
-    _books.append(book)
-    _next_id += 1
+def _entry(row):
+    """Turn a database row (id, data) into the dictionary the app uses."""
+    return {"id": row[0], **row[1]}
 
 
-def move_book(book_id, status):
-    """Put a book into another column."""
-    for book in _books:
-        if book["id"] == book_id:
-            book["status"] = status
+def create_table():
+    """Optional: call it once at start-up to fail early if the database is missing."""
+    with _connect():
+        pass
 
 
-def delete_book(book_id):
-    """Remove a book from the list."""
-    for book in _books:
-        if book["id"] == book_id:
-            _books.remove(book)
-            return
+def all_entries():
+    """Return all entries, oldest first."""
+    with _connect() as conn:
+        rows = conn.execute("SELECT id, data FROM entries ORDER BY id").fetchall()
+    return [_entry(row) for row in rows]
+
+
+def add_entry(**fields):
+    """Store a new entry and return it, with its id."""
+    with _connect() as conn:
+        row = conn.execute(
+            "INSERT INTO entries (data) VALUES (%s) RETURNING id, data", [Jsonb(fields)]
+        ).fetchone()
+    return _entry(row)
+
+
+def get_entry(entry_id):
+    """Return one entry, or None if there is no entry with this id."""
+    with _connect() as conn:
+        row = conn.execute(
+            "SELECT id, data FROM entries WHERE id = %s", [entry_id]
+        ).fetchone()
+    return _entry(row) if row else None
+
+
+def update_entry(entry_id, **fields):
+    """Change the given fields of one entry and return it, or None if it does not exist.
+    Fields you do not pass stay as they are."""
+    with _connect() as conn:
+        row = conn.execute(
+            "UPDATE entries SET data = data || %s WHERE id = %s RETURNING id, data",
+            [Jsonb(fields), entry_id],
+        ).fetchone()
+    return _entry(row) if row else None
+
+
+def delete_entry(entry_id):
+    """Remove one entry. Return True if it was there, False if not."""
+    with _connect() as conn:
+        cur = conn.execute("DELETE FROM entries WHERE id = %s", [entry_id])
+    return cur.rowcount > 0
+
+
+def ping():
+    """Raise an error if the database does not answer. Not needed in stage 2."""
+    with psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=3) as conn:
+        conn.execute("SELECT 1")

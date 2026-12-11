@@ -42,16 +42,22 @@ def achievements(finished_count):
     return result
 
 
+def books_with_status(status):
+    """All books of one column, sorted A-Z by title."""
+    found = [book for book in storage.all_entries() if book["status"] == status]
+    return sorted(found, key=lambda book: book["title"].lower())
+
+
 @app.get("/")
 def show_page(request: Request):
     """The start page: the three columns and the achievements."""
-    finished = storage.books_with_status("finished")
+    finished = books_with_status("finished")
     return templates.TemplateResponse(
         request,
         "index.html",
         {
-            "want": storage.books_with_status("want"),
-            "reading": storage.books_with_status("reading"),
+            "want": books_with_status("want"),
+            "reading": books_with_status("reading"),
             "finished": finished,
             "achievements": achievements(len(finished)),
         },
@@ -61,7 +67,9 @@ def show_page(request: Request):
 @app.post("/add")
 def add(title: str = Form(...), author: str = Form(...), note: str = Form("")):
     """The form on the start page sends its fields here."""
-    storage.add_book(title.strip(), author.strip(), note.strip())
+    storage.add_entry(
+        title=title.strip(), author=author.strip(), note=note.strip(), status="want"
+    )
     # Back to the start page. 303 tells the browser: load it with GET.
     return RedirectResponse("/", status_code=303)
 
@@ -70,12 +78,12 @@ def add(title: str = Form(...), author: str = Form(...), note: str = Form("")):
 def move(book_id: int, status: str = Form(...)):
     """A button on a book sends the new column here."""
     if status in ("want", "reading", "finished"):
-        storage.move_book(book_id, status)
+        storage.update_entry(book_id, status=status)
     return RedirectResponse("/", status_code=303)
 
 
 @app.post("/delete/{book_id}")
 def delete(book_id: int):
     """The "Remove" button on a book sends its id here."""
-    storage.delete_book(book_id)
+    storage.delete_entry(book_id)
     return RedirectResponse("/", status_code=303)
