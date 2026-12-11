@@ -7,6 +7,13 @@ It is for students who want to keep track of their reading.
 
 ## How to run it
 
+### With Docker Compose
+
+    cp .env.example .env
+    docker compose up -d
+
+Then open http://localhost:8080. Put your own password in `.env` first (letters, digits and `-` only).
+
 ### With Docker
 
     docker run -d --name things -p 8080:8000 olt11/team-08:v1
