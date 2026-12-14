@@ -1,24 +1,19 @@
 # Reading List
 
-## What this is
-
-   A web app for your reading list. You add the books you want to read, move them to "Currently reading" and then to "Finished", where they stand on a bookshelf. Finished books earn achievements.
-It is for students who want to keep track of their reading.
-
 ## How to run it
+
+### With Docker Compose
+
+    cp .env.example .env
+    docker compose up -d
+
+Then open http://localhost:8080. Put your own password in `.env` first (letters, digits and `-` only).
 
 ### With Docker
 
     docker run -d --name things -p 8080:8000 olt11/team-08:stage-2
 
 This starts only the app, without the database: use Docker Compose (above) for the full stack.
-
-Then open http://localhost:8080. Or build it yourself: `docker build -t things:dev .`
-
-### With Docker
-
-     docker run -d --name things -p 8080:8000 olt11/team-08:stage-2
-     This starts only the app, without the database: use Docker Compose (above) for the full stack.
 
 Then open http://localhost:8080. Or build it yourself: `docker build -t things:dev .`
 
