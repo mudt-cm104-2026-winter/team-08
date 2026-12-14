@@ -1,5 +1,10 @@
 # Reading List
 
+## What this is
+
+A web app for your reading list. You add the books you want to read, move them to "Currently reading" and then to "Finished", where they stand on a bookshelf. Finished books earn achievements.
+It is for students who want to keep track of their reading.
+
 ## How to run it
 
 ### With Docker Compose
