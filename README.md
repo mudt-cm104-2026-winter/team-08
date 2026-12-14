@@ -7,12 +7,13 @@ It is for students who want to keep track of their reading.
 
 ## How to run it
 
-### With Docker Compose
+### With Docker
 
-    cp .env.example .env
-    docker compose up -d
+    docker run -d --name things -p 8080:8000 olt11/team-08:stage-2
 
-Then open http://localhost:8080. Put your own password in `.env` first (letters, digits and `-` only).
+This starts only the app, without the database: use Docker Compose (above) for the full stack.
+
+Then open http://localhost:8080. Or build it yourself: `docker build -t things:dev .`
 
 ### With Docker
 
