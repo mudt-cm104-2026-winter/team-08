@@ -16,7 +16,8 @@ Then open http://localhost:8080. Put your own password in `.env` first (letters,
 
 ### With Docker
 
-    docker run -d --name things -p 8080:8000 olt11/team-08:v1
+     docker run -d --name things -p 8080:8000 olt11/team-08:stage-2
+     This starts only the app, without the database: use Docker Compose (above) for the full stack.
 
 Then open http://localhost:8080. Or build it yourself: `docker build -t things:dev .`
 

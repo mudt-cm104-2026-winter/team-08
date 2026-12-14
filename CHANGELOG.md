@@ -8,6 +8,7 @@ Example:
 
 ## Unreleased
 
+- README: the image name is olt11/team-08:stage-2 (#<58)
 - Docs: architecture.md with a drawing of the stack (#56)
 - Docs: operations.md, how to start, stop, check and fix the stack (#54)
 - Compose: db starts before app, and app restarts if the database is not ready yet (#50)
