@@ -8,6 +8,7 @@ Example:
 
 ## Unreleased
 
+- Docs: architecture.md with a drawing of the stack (#56)
 - Docs: operations.md, how to start, stop, check and fix the stack (#54)
 - Compose: db starts before app, and app restarts if the database is not ready yet (#50)
 - Config: .env.example, the password is required, and How to run it with Compose (#49)
